@@ -12,9 +12,9 @@
 - **About 11–12%** of non-prisoner federal civil cases in 2017–2021.
 - **About 20%** in fiscal 2025 and 2026: roughly 37,000 cases in 2026, about 2.4 times the 2021 count ([Federal Judicial Center data](https://www.fjc.gov/research/idb)).
 
-Two independent studies find the same rise ([Cohen-Sasson](https://arxiv.org/abs/2605.29493); [Levy and Shah](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf)). The numbers alone don't prove AI caused it, but the timing fits, and studies of the filings themselves find a growing share written with AI:
-- **Federal complaints:** a commercial detector flagged 1 in 800 before ChatGPT and 18% in early 2026 (Levy and Shah).
-- **Santa Clara County:** Stanford estimated that 72% of 2026 complaints by self-represented filers used AI, against 34% of lawyers' complaints ([Stanford RegLab](https://news.stanford.edu/stories/2026/11/ai-use-court-filings)).
+Two independent studies find the same rise ([Cohen-Sasson](https://arxiv.org/abs/2605.29493); [Shah and Levy](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf)). The numbers alone don't prove AI caused it, but the timing fits, and studies of the filings themselves find a growing share written with AI:
+- **Federal complaints:** a commercial detector flagged 1 in 800 complaints from 2019–2022 and 18% in early 2026 (Shah and Levy). Most of their sample was written by lawyers, so the authors treat this as a lower bound for people without lawyers.
+- **Santa Clara County:** Stanford estimated that 72% of 2026 civil complaints (other than debt collection) by self-represented filers used AI, against 34% of lawyers' complaints ([Stanford RegLab](https://news.stanford.edu/stories/2026/11/ai-use-court-filings)).
 
 Reporting on the research also finds that the extra filings haven't brought more wins in court ([Law360](https://www.law360.com/pulse/articles/2512858)).
 

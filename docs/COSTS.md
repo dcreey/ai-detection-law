@@ -19,7 +19,7 @@ Defense cost per case = hours per defendant × blended hourly rate × number of 
 |---|---|---|---|---|
 | Federal pro se non-prisoner civil cases per year | 36,894 | 36,894 | 36,894 | FJC Integrated Database, FY2026 |
 | State general-civil cases with a pro se plaintiff per year | 150k | 225k | 300k | Assumption: 3–6% of ~5M state general-civil filings (11.8M civil filings minus debt collection, evictions and small claims; NCSC Landscape of Civil Litigation) |
-| Share drafted with AI | 18% | 28% | 50% | Levy & Shah (18% of federal complaints, early 2026); this detector on Supreme Court pro se petitions (21–28%, see RESULTS.md) |
+| Share drafted with AI | 18% | 28% | 50% | Shah & Levy (18% of a mostly lawyer-written sample of federal complaints, early 2026; a lower bound for pro se); this detector on Supreme Court pro se petitions (21–28%, see RESULTS.md) |
 | Share that reach a defendant (federal) | 35% | 45% | 53% | FJC IDB, FY2023–24 pro se cases: answered or litigated vs dismissed at screening |
 | Share that reach a defendant (state) | 40% | 55% | 65% | Assumed near the federal figure; state courts screen less |
 | Blended defense rate (partner + associate) | $275/h | $375/h | $500/h | Clio Legal Trends 2025 (Ohio civil litigation $296/h; national $349–362/h); corporate and insurer defense often $400–800/h |
@@ -72,7 +72,7 @@ The federal numbers fit comfortably. The middle state figure is plausible becaus
 ## Sources
 
 - Federal Judicial Center, [Integrated Database](https://www.fjc.gov/research/idb), civil, FY2017–2026.
-- Levy and Shah, [Pro Se Automation](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf).
+- Shah and Levy, [Access to Justice in the Age of AI: Evidence from U.S. Federal Courts](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf) (March 2026).
 - Clio, [Ohio lawyer rates](https://www.clio.com/resources/legal-trends/compare-lawyer-rates/oh/) and [national rates](https://clio.com/resources/legal-trends/compare-lawyer-rates/).
 - Institute for Free Speech, [cost of defending a meritless defamation suit](https://ifs.org/?p=17779).
 - Federal Judicial Center, [Litigation Costs in Civil Cases](https://www.fjc.gov/sites/default/files/2012/CostCiv1.pdf) (2010).
