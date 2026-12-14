@@ -34,6 +34,20 @@ These safeguards have limits:
 
 Either way, the time and money spent responding are already gone.
 
+**What it may cost.** No one measures this directly, so we built a rough estimate from published lawyers' rates, court budgets and case counts ([details and sources](docs/COSTS.md)). For lawsuits that self-represented people drafted with AI:
+
+| Per year | Low | Middle | High |
+|---|---|---|---|
+| Federal courts and defendants | $0.2B | **$1.0B** | $5.3B |
+| State courts and defendants, nationwide | $0.8B | **$7.4B** | $52B |
+| A county of 100,000 people | $0.25M | **$2.2M** | $15M |
+
+- **For one defendant,** a typical weak case that ends at a motion to dismiss costs about **$38,000** in lawyers' fees in the middle scenario. A few cases run far longer and cost far more.
+- **Most of the cost is lawyers' fees** paid by the people and companies being sued. Judges' and court staff's time adds about 5–10%.
+- **The cost comes mainly from more cases,** not heavier ones. The typical AI-assisted case has about as many filings and pages as other self-represented cases, but in a small Texas sample the heaviest ones were about twice as heavy.
+
+These are estimates with wide ranges, not measurements. The high column is an upper bound.
+
 **No one is counting.** No court records whether a filing was written with AI, so the cases above are only the ones where someone got caught. Without a count, courts, lawmakers and the public can't tell how big the change is, where it's concentrated, or whether new rules are working.
 
 **This tool is built to count.** It estimates how many filings in a group read like AI-assisted writing. For example, it can take all of a court's self-represented filings in one year and compare them with the same court's filings from before ChatGPT. It measures trends across many filings; it doesn't judge any one person. AI also helps some people with valid claims explain them clearly, and a writing-style score can't tell a baseless AI-written claim from a strong one. That's why the warning above matters.
