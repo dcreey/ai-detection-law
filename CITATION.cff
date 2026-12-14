@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it, and cite the works it builds on (Stanford RegLab's PhantomDocket / Detection Objection, Pangram Labs' EditLens)."
+title: "ai-detection-law: a free, local detector for AI-drafted text in U.S. court filings"
+version: 0.1.0
+license: MIT
+authors:
+  - alias: "dcreey"
+repository-code: "https://github.com/dcreey/ai-detection-law"
