@@ -41,6 +41,37 @@ How the defaults reduced false flags on federal pro se filings (8-window develop
 | + pro se human filings in training | 8% |
 | + both | 6% |
 
+## Batch 5: new human false-flag sets and Supreme Court before/after (Dec 2026)
+
+Scored with the released `models/detector.json`, 20 EditLens windows, both-halves rule (`Detector.flag`). Rates use Clopper-Pearson exact 95% CIs (a bootstrap gives a degenerate [0,0] at zero flags).
+
+**Exclusions.** 1 Pile of Law pro se filing is an exact copy of a training filing (fedpre); excluded. Near-duplicates (8-word shingle overlap > 0.5, union-find, one kept per cluster) removed 17 filings (16 pro se, 1 court). 4 filings had fewer than 3 grammar passages. No Supreme Court duplicates within or across periods.
+
+**Human false flags (Pile of Law, federal, Oct 2019 – Jan 2020, all pre-ChatGPT):**
+
+| Set | n | `catch_80` | `catch_90` | `catch_95` |
+|---|---|---|---|---|
+| Pro se | 343 | 1 = 0.3% [0.0–1.6] | 24 = 7.0% [4.5–10.2] | 67 = 19.5% [15.5–24.1] |
+| Lawyer | 230 | 3 = 1.3% [0.3–3.8] | 25 = 10.9% [7.2–15.6] | 56 = 24.3% [18.9–30.4] |
+| Court | 419 | 1 = 0.2% [0.0–1.3] | 40 = 9.5% [6.9–12.8] | 118 = 28.2% [23.9–32.7] |
+
+`catch_80` holds. `catch_90` and `catch_95` false-flag more than the 5-fold fedpre estimate (5.1% / 13.8%); treat the stricter cutoffs as triage only.
+
+**Supreme Court IFP cert petitions without counsel (`workspace/scotus`):**
+
+| Set | n | `catch_80` | `catch_90` | `catch_95` |
+|---|---|---|---|---|
+| Pre (2020–21 terms) | 191 | 0 = 0.0% [0.0–1.9] | 10 = 5.2% [2.5–9.4] | 21 = 11.0% [6.9–16.3] |
+| Post (2024–25 terms) | 188 | 39 = 20.7% [15.2–27.2] | 52 = 27.7% [21.4–34.6] | 66 = 35.1% [28.3–42.4] |
+
+- Post − pre flag rate (bootstrap 95%): +20.7 [+14.9, +26.6] at `catch_80`; +22.4 [+15.5, +29.8] at `catch_90`; +24.1 [+15.7, +32.1] at `catch_95`.
+- By term at `catch_80`: 2024 term 6/61 = 9.8% [3.7–20.2]; 2025 term 33/127 = 26.0% [18.6–34.5]; 2020 term 0/43; 2021 term 0/148.
+- Group estimate (`fad.calibrate.prevalence`, model `human_ref`/`ai_ref`, 90% CI): post 21.8% [15.7–27.3]; pre 0.0%; difference +21.8% [+15.9, +27.5]. The pre estimate sits at the 0 boundary because pre petitions score at about the 35th percentile of the model's human reference, i.e. the reference is not matched to this register. So we also report:
+- Matched reference (pre petitions as the human reference, resampling both groups, 90% CI): post 27.8% [21.5–34.9]. Null check (pre half vs pre half, 50 splits): 0.0%.
+- Confound checks: both periods are scanned paper (no OCR-flag difference); readability quartiles match (0.80 / 0.83 / 0.86 in both). Some scraped "filed" dates are artifacts; the period comes from the docket term.
+
+Script: `workspace/seam/b5_analyze.py` (private workspace; not in this repo).
+
 ## Partial AI (spliced filings, 1,300 words; each compared with its unaltered version)
 
 - **Test A:** AI-generated legal paragraphs, 55 TX/WA hosts.

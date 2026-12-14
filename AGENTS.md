@@ -66,6 +66,9 @@ python scripts/score.py models/detector.json DIR_OR_JSONL --csv out.csv [--cutof
 - **Held-out TX/WA AUROC:** 0.981, with 0% false flags.
 - **False flags on pre-ChatGPT federal pro se filings:** 1.5% at `catch_80`, 5.1% at `catch_90`.
 - **Partial-AI flag rate at 50% AI** (default cutoff): 55% in Test A, 25% in Test B.
+- **Batch 5 human false flags** (Pile of Law, pre-ChatGPT; `catch_80` / `catch_90` / `catch_95`): pro se 0.3 / 7.0 / 19.5%, lawyers 1.3 / 10.9 / 24.3%, courts 0.2 / 9.5 / 28.2%.
+- **Supreme Court IFP petitions, `catch_80`:** pre-ChatGPT 0/191 (0%), post 39/188 (20.7%); difference +20.7 points [+14.9, +26.6]. Matched-reference group estimate 27.8%.
+- Report CIs as in docs/RESULTS.md: Clopper-Pearson for rates, bootstrap for differences, 90% for group estimates. Deduplicate (8-word shingles > 0.5) and check overlap with training data before scoring any new set.
 
 Ideas that were tried and **did not** generalize:
 - gram2vec features instead of Biber (better in-source, worse held out, more false flags).

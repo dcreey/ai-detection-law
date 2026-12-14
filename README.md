@@ -6,6 +6,38 @@
 
 > ⚠️ **A score is evidence about writing style, not proof.** Formal human writers can score high; edited or partial AI text can score low. Don't use this to accuse or sanction anyone. Use it to study **groups** of filings, or to decide what to review more closely. See the [model card](docs/MODEL_CARD.md).
 
+## Background: why we built this
+
+**AI has made it easy to file a lawsuit, whether or not the claim has merit.** Writing a complaint used to take a lawyer or many hours of work. A chatbot now drafts one in minutes, free, in confident legal language. Since ChatGPT launched in November 2022, the share of federal civil cases filed by people without a lawyer has risen:
+- **About 11–12%** of non-prisoner federal civil cases in 2017–2021.
+- **About 20%** in fiscal 2025 and 2026: roughly 37,000 cases in 2026, about 2.4 times the 2021 count ([Federal Judicial Center data](https://www.fjc.gov/research/idb)).
+
+Two independent studies find the same rise ([Cohen-Sasson](https://arxiv.org/abs/2605.29493); [Levy and Shah](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf)). The numbers alone don't prove AI caused it, but the timing fits, and studies of the filings themselves find a growing share written with AI:
+- **Federal complaints:** a commercial detector flagged 1 in 800 before ChatGPT and 18% in early 2026 (Levy and Shah).
+- **Santa Clara County:** Stanford estimated that 72% of 2026 complaints by self-represented filers used AI, against 34% of lawyers' complaints ([Stanford RegLab](https://news.stanford.edu/stories/2026/11/ai-use-court-filings)).
+
+Reporting on the research also finds that the extra filings haven't brought more wins in court ([Law360](https://www.law360.com/pulse/articles/2512858)).
+
+**Every filing still has to be answered.** A court can't set a complaint aside because it reads like a chatbot wrote it. Clerks docket it, a judge reads and rules on it, and the people and companies being sued usually pay lawyers to respond, often with a motion to dismiss, even when the claim is weak. Each new filing adds to that work for the courts and for defendants, whatever the outcome.
+
+**The courts' safeguards catch fake citations, but they don't cover the cost.** Since the lawyers in *Mata v. Avianca* were sanctioned in 2023 for citing cases ChatGPT made up, courts have built up defenses:
+- sanctions under Rule 11, which also applies to people without lawyers,
+- standing orders that require parties to disclose AI use,
+- a growing body of decisions that punish invented citations.
+
+A [public database](https://www.damiencharlotin.com/hallucinations/) now lists more than 950 U.S. cases in which a court found AI-invented content in a self-represented party's filing. That's up from a handful a quarter in 2024 to 150–195 a quarter in 2026.
+
+These safeguards have limits:
+- **They work after the fact,** and only when someone checks the citations.
+- **They rarely repay the other side:** about half of those cases ended with a warning, and fewer than 1 in 10 with a fine or an award of costs.
+- **They miss weak claims with real citations,** which pass through untouched.
+
+Either way, the time and money spent responding are already gone.
+
+**No one is counting.** No court records whether a filing was written with AI, so the cases above are only the ones where someone got caught. Without a count, courts, lawmakers and the public can't tell how big the change is, where it's concentrated, or whether new rules are working.
+
+**This tool is built to count.** It estimates how many filings in a group read like AI-assisted writing. For example, it can take all of a court's self-represented filings in one year and compare them with the same court's filings from before ChatGPT. It measures trends across many filings; it doesn't judge any one person. AI also helps some people with valid claims explain them clearly, and a writing-style score can't tell a baseless AI-written claim from a strong one. That's why the warning above matters.
+
 ## How it works
 
 1. **Clean.** Strip page headers and line numbers. Skip filings that are mostly unreadable (bad scans, forms, tables).
@@ -47,6 +79,34 @@
 | `catch_95` | — | — | 14% | — | — |
 
 Most remaining false flags are very formal writing: lawyer-like self-represented filers, and polished filings by lawyers and judges. In development, two defaults cut the pro se false-flag rate at `catch_90` from 14% to about 5%: requiring both signals to agree, and training on pro se human filings.
+
+**False flags on a fresh set of human writing**
+
+We also scored about 1,000 federal filings from late 2019 and early 2020, before ChatGPT existed, that the model never saw. Every one is human-written, so every flag is a false flag.
+
+| Who wrote it | Filings | `catch_80` (default) | `catch_90` | `catch_95` |
+|---|---|---|---|---|
+| Self-represented people | 343 | **0.3%** | 7.0% | 19.5% |
+| Lawyers | 230 | **1.3%** | 10.9% | 24.3% |
+| Judges and court staff | 419 | **0.2%** | 9.5% | 28.2% |
+
+At the default setting, false flags stay near zero for every kind of writer. The stricter settings flag noticeably more human writing here than in the table above, so use them only to sort filings for a person to review.
+
+**Supreme Court petitions from people without lawyers, before and after ChatGPT**
+
+Petitions to the U.S. Supreme Court from people who can't afford the filing fee and have no lawyer. All were filed on paper and scanned the same way in both periods.
+
+| Petitions | Filed | Flagged (default) | Group estimate of AI use |
+|---|---|---|---|
+| Before ChatGPT | 2020–21 terms | **0 of 191 (0%)** | about 0% |
+| After ChatGPT | 2024–25 terms | **39 of 188 (21%)** | about 22% (90% range 16–27%) |
+
+- The rise is about **21 percentage points** (95% range 15–27). At the stricter settings it is 22–24 points.
+- It grew within the later period: **10%** of petitions in the 2024 term were flagged, and **26%** in the 2025 term.
+- Using the pre-ChatGPT petitions themselves as the human baseline gives a similar estimate, about 28%. Two random halves of the pre-ChatGPT petitions compared this way show no difference, as they should.
+- **False flags:** at the default setting, none of the 191 pre-ChatGPT petitions was flagged; at `catch_90` 5% were, and at `catch_95` 11%.
+
+These are estimates for the group, not findings about any one petition.
 
 ## Partial AI use
 
