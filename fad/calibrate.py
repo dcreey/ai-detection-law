@@ -20,9 +20,10 @@ def mixture_share(x, human_ref, ai_ref, iters=400):
     return float(pi)
 
 
-def prevalence(x, human_ref, ai_ref, n_boot=200, seed=0):
+def prevalence(x, human_ref, ai_ref, n_boot=200, seed=0, level=0.95):
     x = np.asarray(x, float)
     rng = np.random.default_rng(seed)
     est = mixture_share(x, human_ref, ai_ref)
     bs = [mixture_share(rng.choice(x, len(x)), human_ref, ai_ref, 200) for _ in range(n_boot)]
-    return est, float(np.quantile(bs, 0.05)), float(np.quantile(bs, 0.95))
+    a = (1 - level) / 2
+    return est, float(np.quantile(bs, a)), float(np.quantile(bs, 1 - a))

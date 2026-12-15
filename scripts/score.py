@@ -43,7 +43,7 @@ for i, t in items:
     print(f'{i}: score {s:+.2f} | higher than {pct:.0%} of human reference filings | {"FLAGGED at " + a.cutoff if flag else "not flagged"}')
 if len(rows) >= 10:
     est, lo, hi = prevalence([r[1] for r in rows], m.human_ref, m.ai_ref)
-    print(f'\nGroup estimate: {est:.0%} of these {len(rows)} filings resemble known AI filings (90% CI {lo:.0%}-{hi:.0%}).')
+    print(f'\nGroup estimate: {est:.0%} of these {len(rows)} filings resemble known AI filings (95% CI {lo:.0%}-{hi:.0%}).')
     print('Valid only if the reference human filings are the same kind of writing (see MODEL_CARD.md).')
 if a.csv:
     import csv

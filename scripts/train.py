@@ -25,14 +25,14 @@ def auroc_ci(y, s, n=1000):
     for _ in range(n):
         i = rng.integers(0, len(y), len(y))
         if y[i].min() != y[i].max(): r.append(roc_auc_score(y[i], s[i]))
-    return roc_auc_score(y, s), np.quantile(r, .05), np.quantile(r, .95)
+    return roc_auc_score(y, s), np.quantile(r, .025), np.quantile(r, .975)
 
 
 if a.holdout:
     tr = [d for d in docs if d['source'] != a.holdout]; te = [d for d in docs if d['source'] == a.holdout]
     m = Detector().fit(tr); s = np.array([m.score(d) for d in te]); y = np.array([d['label'] for d in te])
     print(f'trained on {len(tr)} filings, tested on {len(te)} from {a.holdout}')
-    if y.min() != y.max(): print('AUROC %.3f (90%% CI %.3f-%.3f)' % auroc_ci(y, s))
+    if y.min() != y.max(): print('AUROC %.3f (95%% CI %.3f-%.3f)' % auroc_ci(y, s))
     for k in m.cutoffs:
         f = np.array([m.flag(d, k) for d in te])
         line = f'{k} (both halves must agree): flags {np.mean(f[y == 0]):.1%} of held-out human filings'

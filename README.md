@@ -25,7 +25,7 @@ Reporting on the research also finds that the extra filings haven't brought more
 - standing orders that require parties to disclose AI use,
 - a growing body of decisions that punish invented citations.
 
-A [public database](https://www.damiencharlotin.com/hallucinations/) now lists more than 950 U.S. cases in which a court found AI-invented content in a self-represented party's filing. That's up from a handful a quarter in 2024 to 150–195 a quarter in 2026.
+A [public database](https://www.damiencharlotin.com/hallucinations/) lists more than 950 U.S. court decisions, as of December 2026, that found AI-invented content in a self-represented party's filing. It counts decisions, not every filing that used AI. That's up from a handful a quarter in 2024 to 150–195 a quarter in 2026.
 
 These safeguards have limits:
 - **They work after the fact,** and only when someone checks the citations.
@@ -59,7 +59,7 @@ These are estimates with wide ranges, not measurements. The high column is an up
    - **AI-editing model.** [EditLens](https://huggingface.co/pangram/editlens_Llama-3.2-3B) (Pangram Labs) scores overlapping 250-word windows for signs of AI writing or editing.
    - **Grammar.** About 70 grammar measures (Biber's register features), plus stock AI emphasis words, scored on 110-word passages. AI legal text overuses "-ing" phrases, nouns made from verbs, actor-less passives, and words like *fundamental* and *underscores*.
 3. **Combine.** For each signal, take the *average* piece score (catches AI throughout) and the *peak* piece scores (catches AI in one section). A small model trained on known AI and human filings weighs them into one score.
-4. **Flag.** A filing is flagged only if the combined score passes the cutoff **and both signals agree**. The default cutoff (`catch_80`) is set so 80% of known AI filings pass it.
+4. **Flag.** A filing is flagged only if the combined score passes the cutoff **and both signals agree**. The default cutoff (`catch_80`) is set so 80% of the AI filings the model was trained on pass it. On sources it never saw, and with both signals required to agree, it catches about 70% (see below).
 
 ## Results
 
@@ -74,12 +74,13 @@ These are estimates with wide ranges, not measurements. The high column is an up
 **How to read the numbers:**
 - **Separation (AUROC):** how often a random AI filing outscores a random human one. 1.0 is perfect, 0.5 is chance.
 - **Held out:** tested on a source the model never trained on. This is the honest number.
+- **Ranges:** all ranges and CIs are 95%.
 
 **Separating AI from human filings**
 
 | Test | EditLens alone | Combined |
 |---|---|---|
-| PhantomDocket, held out | 0.87 | **0.89** (90% CI 0.87–0.90) |
+| PhantomDocket, held out | 0.87 | **0.89** (95% CI 0.87–0.91) |
 | State briefs, held out | 0.98 | **0.98** |
 | PhantomDocket, trained on other PhantomDocket cases | 0.87 | 0.93 |
 | *Stanford's numbers on PhantomDocket: EditLens 0.90, Pangram (commercial) 0.95* | | |
@@ -96,7 +97,7 @@ Most remaining false flags are very formal writing: lawyer-like self-represented
 
 **False flags on a fresh set of human writing**
 
-We also scored about 1,000 federal filings from late 2019 and early 2020, before ChatGPT existed, that the model never saw. Every one is human-written, so every flag is a false flag.
+We also scored 992 federal filings from late 2019 and early 2020, before ChatGPT existed, from the [Pile of Law](https://huggingface.co/datasets/pile-of-law/pile-of-law) collection of federal docket entries, taken from parts of the collection not used in training. We kept every readable self-represented filing and a random sample of lawyers' filings and court documents, skipping bankruptcy cases, short filings and copies of training filings. Every one is human-written, so every flag is a false flag.
 
 | Who wrote it | Filings | `catch_80` (default) | `catch_90` | `catch_95` |
 |---|---|---|---|---|
@@ -113,7 +114,7 @@ Petitions to the U.S. Supreme Court from people who can't afford the filing fee 
 | Petitions | Filed | Flagged (default) | Group estimate of AI use |
 |---|---|---|---|
 | Before ChatGPT | 2020–21 terms | **0 of 191 (0%)** | about 0% |
-| After ChatGPT | 2024–25 terms | **39 of 188 (21%)** | about 22% (90% range 16–27%) |
+| After ChatGPT | 2024–25 terms | **39 of 188 (21%)** | about 22% (95% range 14–28%) |
 
 - The rise is about **21 percentage points** (95% range 15–27). At the stricter settings it is 22–24 points.
 - It grew within the later period: **10%** of petitions in the 2024 term were flagged, and **26%** in the 2025 term.
@@ -150,7 +151,7 @@ Many filers paste in a paragraph or two rather than have AI write everything.
 
 You'll need:
 - Python 3.10+.
-- A free [Hugging Face](https://huggingface.co) account that has accepted Meta's [Llama-3.2-3B](https://huggingface.co/meta-llama/Llama-3.2-3B) license.
+- A free [Hugging Face](https://huggingface.co) account that has accepted two licenses: Meta's [Llama-3.2-3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and Pangram's [EditLens](https://huggingface.co/pangram/editlens_Llama-3.2-3B) (approved instantly).
 - `poppler` and `tesseract` for PDFs (on a Mac: `brew install poppler tesseract`).
 
 ```bash
@@ -192,7 +193,9 @@ Adding human filings from the court you care about is the best way to improve ac
 ## Licenses and credits
 
 - **Code:** MIT.
-- **EditLens and Llama-3.2-3B:** under Pangram's and Meta's licenses. Neither is redistributed; both download with your own Hugging Face account.
+- **EditLens:** CC BY-NC-SA 4.0, **non-commercial use only**. Because the default setup uses it, commercial users (such as law firms or vendors) need Pangram's permission. The MIT license covers only this repo's code.
+- **Llama-3.2-3B:** Meta's Llama 3.2 Community License.
+- Neither model is redistributed; both download with your own Hugging Face account.
 - **Data:** PhantomDocket (CC0), Pile of Law and KL3M. No court filings are stored in this repo.
 
 Built on:
