@@ -9,8 +9,8 @@
 ## Background: why we built this
 
 **AI has made it easy to file a lawsuit, whether or not the claim has merit.** Writing a complaint used to take a lawyer or many hours of work. A chatbot now drafts one in minutes, free, in confident legal language. Since ChatGPT launched in November 2022, the share of federal civil cases filed by people without a lawyer has risen:
-- **About 11–12%** of non-prisoner federal civil cases in 2017–2021.
-- **About 20%** in fiscal 2025 and 2026: roughly 37,000 cases in 2026, about 2.4 times the 2021 count ([Federal Judicial Center data](https://www.fjc.gov/research/idb)).
+- **About 10–12%** of non-prisoner federal civil cases in 2018–2021.
+- **About 17–20%** in fiscal 2025, and about 19–20% in 2026: roughly 37,000–44,000 cases, about 2.4 times the 2021 count ([Federal Judicial Center data](https://www.fjc.gov/research/idb)). The exact share depends on which cases are counted; Shah and Levy, using an earlier release of the data, report 16.8% for 2025. Every version shows the same sharp rise ([details](docs/RESULTS.md#federal-pro-se-share-how-the-counts-differ)).
 
 Two independent studies find the same rise ([Cohen-Sasson](https://arxiv.org/abs/2605.29493); [Shah and Levy](https://avshah1.github.io/assets/pdf/papers/pro-se/Pro_Se_Automation.pdf)). The numbers alone don't prove AI caused it, but the timing fits, and studies of the filings themselves find a growing share written with AI:
 - **Federal complaints:** a commercial detector flagged 1 in 800 complaints from 2019–2022 and 18% in early 2026 (Shah and Levy). Most of their sample was written by lawyers, so the authors treat this as a lower bound for people without lawyers.

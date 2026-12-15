@@ -41,6 +41,27 @@ How the defaults reduced false flags on federal pro se filings (8-window develop
 | + pro se human filings in training | 8% |
 | + both | 6% |
 
+## Federal pro se share: how the counts differ
+
+Source: FJC Integrated Database, civil, `cv17to26` release; cases deduplicated on district, office, docket and filing date; fiscal year from the filing date; prisoner nature-of-suit codes (463, 510, 530, 535, 540, 550, 555, 560) excluded.
+
+| Fiscal year | A: original filings, plaintiff pro se | C: Shah & Levy exclusions, plaintiff pro se | B: Shah & Levy exclusions, any party pro se | Shah & Levy (2026) |
+|---|---|---|---|---|
+| 2018 | 12.2% | 11.7% | 14.8% | ~11% |
+| 2019 | 11.9% | 11.2% | 14.2% | ~11% |
+| 2020 | 11.0% | 10.2% | 12.6% | ~11% |
+| 2021 | 11.1% | 10.4% | 12.3% | ~11% |
+| 2022 | 13.1% | 12.1% | 14.0% | 11.6% |
+| 2023 | 14.0% | 12.9% | 15.1% | 11.4% |
+| 2024 | 16.4% | 15.0% | 17.4% | 14.5% |
+| 2025 | 19.9% | 18.2% | 20.5% | 16.8% |
+| 2026 | 20.2% (36,894 cases) | 18.9% (43,919) | 20.6% (48,054) | — |
+
+- **A** counts original proceedings only (ORIGIN = 1) with PROSE = 1 or 3. This is the series the README and COSTS.md used.
+- **B and C** follow Shah and Levy's exclusions: all origins except multidistrict litigation (MDLDOCK = −8 and ORIGIN not 6 or 13). B counts any party pro se (PROSE 1–3), C plaintiff pro se only.
+- Shah and Levy combine the IDB with the AO's C-13 tables from an earlier data release. Late-entered cases raise recent years in later releases, which likely explains most of the remaining gap.
+- Growth from FY2021 to FY2026 is about 2.4× in both A and C. COSTS.md keeps series A (36,894) as the conservative case count.
+
 ## Batch 5: new human false-flag sets and Supreme Court before/after (Dec 2026)
 
 Scored with the released `models/detector.json`, 20 EditLens windows, both-halves rule (`Detector.flag`). Rates use Clopper-Pearson exact 95% CIs (a bootstrap gives a degenerate [0,0] at zero flags).

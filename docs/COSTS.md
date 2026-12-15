@@ -17,7 +17,7 @@ Defense cost per case = hours per defendant × blended hourly rate × number of 
 
 | Input | Low | Middle | High | Source |
 |---|---|---|---|---|
-| Federal pro se non-prisoner civil cases per year | 36,894 | 36,894 | 36,894 | FJC Integrated Database, FY2026 |
+| Federal pro se non-prisoner civil cases per year | 36,894 | 36,894 | 36,894 | FJC Integrated Database, FY2026, original filings only (about 44,000 counting removals and transfers; see RESULTS.md) |
 | State general-civil cases with a pro se plaintiff per year | 150k | 225k | 300k | Assumption: 3–6% of ~5M state general-civil filings (11.8M civil filings minus debt collection, evictions and small claims; NCSC Landscape of Civil Litigation) |
 | Share drafted with AI | 18% | 28% | 50% | Shah & Levy (18% of a mostly lawyer-written sample of federal complaints, early 2026; a lower bound for pro se); this detector on Supreme Court pro se petitions (21–28%, see RESULTS.md) |
 | Share that reach a defendant (federal) | 35% | 45% | 53% | FJC IDB, FY2023–24 pro se cases: answered or litigated vs dismissed at screening |
