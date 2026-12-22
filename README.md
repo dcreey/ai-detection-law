@@ -150,13 +150,13 @@ Many filers paste in a paragraph or two rather than have AI write everything.
 ## Quick start
 
 You'll need:
-- Python 3.10+.
+- Python 3.11+.
 - A free [Hugging Face](https://huggingface.co) account that has accepted two licenses: Meta's [Llama-3.2-3B](https://huggingface.co/meta-llama/Llama-3.2-3B) and Pangram's [EditLens](https://huggingface.co/pangram/editlens_Llama-3.2-3B) (approved instantly).
 - `poppler` and `tesseract` for PDFs (on a Mac: `brew install poppler tesseract`).
 
 ```bash
 git clone https://github.com/dcreey/ai-detection-law && cd ai-detection-law
-pip install -e ".[editlens]"
+pip install -c requirements.txt -e ".[editlens]"
 python -m spacy download en_core_web_sm
 export HF_TOKEN=your_token
 

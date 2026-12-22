@@ -1,0 +1,5 @@
+# Known vulnerabilities the Security workflow accepts for now, each with a reason and a date to look again.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-03-22
+reason = "pillow (pulled in by the optional EditLens stack): no fixed release yet. Remove once one ships; Dependabot and this scan will show it."

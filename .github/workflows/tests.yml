@@ -1,23 +1,45 @@
 name: tests
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1 (fetches SHA-256 repositories since v6.0.3)
+        with:
+          persist-credentials: false
+      - uses: 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' # v10.4.2
+        with:
+          enable-cache: false
+      # The rules in pyproject.toml: mistakes, not style
+      - run: uvx ruff@0.17.8 check --output-format github .
+      # requirements.txt pins every dependency; it must match pyproject.toml (re-running the command keeps existing pins)
+      - name: requirements.txt is up to date with pyproject.toml
+        run: |
+          uv pip compile pyproject.toml --all-extras --universal --python-version 3.11 -o requirements.txt -q \
+            --custom-compile-command 'uv pip compile pyproject.toml --all-extras --universal --python-version 3.11 -o requirements.txt'
+          git diff --exit-code requirements.txt
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       matrix:
-        python-version: ['3.10', '3.12']
+        python-version: ['3.11', '3.13']
     steps:
-      # actions/checkout can't fetch from SHA-256 repositories yet, so check out with plain git
-      - name: Check out (SHA-256 repository)
-        run: |
-          git init -q --object-format=sha256 .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "${GITHUB_REF}"
-          git checkout -q FETCH_HEAD
-          # the branch may have moved since this run started; say so rather than silently testing a newer commit
-          [ "$(git rev-parse HEAD)" = "${GITHUB_SHA}" ] || echo "::warning::testing $(git rev-parse HEAD), not ${GITHUB_SHA} (branch moved)"
-      - uses: actions/setup-python@v6
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1 (fetches SHA-256 repositories since v6.0.3)
+        with:
+          persist-credentials: false
+      - uses: 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install numpy scipy scikit-learn pytest
+      # Exact versions from requirements.txt (the pins); only what the unit tests need
+      - run: pip install -c requirements.txt numpy scipy scikit-learn pytest
       - run: pytest -q

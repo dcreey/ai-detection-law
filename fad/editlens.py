@@ -3,7 +3,7 @@
 Needs a Hugging Face token with access to `pangram/editlens_Llama-3.2-3B` and the gated `meta-llama/Llama-3.2-3B`
 (set HF_TOKEN). Runs on Apple-silicon GPU (MPS), CUDA, or CPU (slow).
 """
-import os, re
+import re
 import numpy as np
 
 ADAPTER, BASE = 'pangram/editlens_Llama-3.2-3B', 'meta-llama/Llama-3.2-3B'

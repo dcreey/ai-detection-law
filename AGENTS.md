@@ -52,8 +52,8 @@ docs/                    MODEL_CARD.md, RESULTS.md
 ## Commands
 
 ```bash
-pip install -e ".[dev]" && pytest -q                       # unit tests (fast, CPU, no model downloads)
-pip install -e ".[editlens]" && python -m spacy download en_core_web_sm
+pip install -c requirements.txt -e ".[dev]" && pytest -q                       # unit tests (fast, CPU, no model downloads)
+pip install -c requirements.txt -e ".[editlens]" && python -m spacy download en_core_web_sm
 python scripts/featurize.py IN.jsonl OUT.jsonl --windows 20  # resumable; ~0.5 s per window on Apple MPS
 python scripts/train.py feats/*.jsonl --holdout PD
 python scripts/train.py feats/*.jsonl --out models/detector.json

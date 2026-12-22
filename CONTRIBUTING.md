@@ -12,6 +12,6 @@ Most wanted:
 
 ## Tests
 ```bash
-pip install -e ".[dev]" && pytest -q
+pip install -c requirements.txt -e ".[dev]" && pytest -q
 ```
 The unit tests need only numpy, scipy and scikit-learn. Feature extraction and EditLens are not run in CI.

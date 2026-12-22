@@ -4,7 +4,7 @@ Keeps party filings that identify the filer as pro se and show no attorney signa
 Exact-duplicate texts are removed. Writes data/federal_pre_chatgpt_pro_se.jsonl (label 0, source 'FED').
 Download size is large (tens of GB for KL3M); set KL3M_SHARDS to limit.
 """
-import glob, hashlib, json, lzma, os, re, sys
+import hashlib, json, lzma, os, re, sys
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))

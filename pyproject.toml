@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Free, local detector for AI-drafted text in U.S. court filings (EditLens + grammar-register model)"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["numpy", "scipy", "scikit-learn", "pyarrow", "polars<2", "pybiber>=0.3", "spacy>=3.7"]
 
 [project.optional-dependencies]
@@ -20,3 +20,8 @@ packages = ["fad"]
 
 [tool.setuptools.package-data]
 fad = ["biber_features.json"]
+
+[tool.ruff.lint]
+# Rules that catch mistakes, not style (the tests workflow runs them). B905/B007/B904 are style, so they're left out.
+select = ["F", "E9", "B", "PLE"]
+ignore = ["B905", "B007", "B904"]
