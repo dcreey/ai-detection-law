@@ -4,6 +4,8 @@
 
 **A free, open-source tool that estimates how much of a U.S. court filing reads like AI-generated text. It runs on your own computer, so filings never leave it.**
 
+Part of [Useful AI Lab](https://usefulailab.org/projects/ai-court-filings).
+
 > ⚠️ **A score is evidence about writing style, not proof.** Formal human writers can score high; edited or partial AI text can score low. Don't use this to accuse or sanction anyone. Use it to study **groups** of filings, or to decide what to review more closely. See the [model card](docs/MODEL_CARD.md).
 
 ## Background: why we built this
