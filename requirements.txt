@@ -49,7 +49,7 @@ cuda-bindings==13.5.1 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via torch
 cuda-pathfinder==1.10.1 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via cuda-bindings
-cuda-toolkit==13.2.2 ; sys_platform == 'linux'
+cuda-toolkit==13.5.1 ; sys_platform == 'linux'
     # via torch
 cycler==0.12.1
     # via matplotlib
@@ -113,7 +113,7 @@ matplotlib==3.11.2
     # via adjusttext
 mdurl==0.1.2
     # via markdown-it-py
-mpmath==1.3.0
+mpmath==1.4.1
     # via sympy
 murmurhash==1.0.16
     # via
@@ -154,36 +154,36 @@ numpy==2.5.5 ; python_full_version >= '3.12'
     #   spacy
     #   thinc
     #   transformers
-nvidia-cublas==13.4.3.11 ; sys_platform == 'linux'
+nvidia-cublas==13.11.0.59 ; sys_platform == 'linux'
     # via
     #   nvidia-cudnn-cu13
     #   nvidia-cusolver
     #   torch
 nvidia-cuda-cccl==13.3.5.0.6 ; sys_platform == 'linux'
     # via nvidia-nvshmem-cu13
-nvidia-cuda-cupti==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cuda-cupti==13.5.76 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
-nvidia-cuda-nvrtc==13.2.86 ; sys_platform == 'linux'
+nvidia-cuda-nvrtc==13.5.79 ; sys_platform == 'linux'
     # via
     #   cuda-toolkit
     #   nvidia-cublas
-nvidia-cuda-runtime==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cuda-runtime==13.5.76 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
-nvidia-cudnn-cu13==9.28.1.4 ; sys_platform == 'linux'
+nvidia-cudnn-cu13==9.29.0.40 ; sys_platform == 'linux'
     # via torch
-nvidia-cufft==12.2.0.57 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cufft==12.5.0.65 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
-nvidia-cufile==1.17.1.22 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-cufile==1.20.1.14 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
-nvidia-cusolver==12.2.0.11 ; sys_platform == 'linux'
+nvidia-cusolver==12.4.2.4 ; sys_platform == 'linux'
     # via torch
-nvidia-cusparse==12.7.10.12 ; sys_platform == 'linux'
+nvidia-cusparse==12.9.8.2 ; sys_platform == 'linux'
     # via
     #   cuda-toolkit
     #   nvidia-cusolver
-nvidia-cusparselt-cu13==0.8.1.post1 ; sys_platform == 'linux'
+nvidia-cusparselt-cu13==0.10.0 ; sys_platform == 'linux'
     # via torch
-nvidia-nccl-cu13==2.32.3 ; sys_platform == 'linux'
+nvidia-nccl-cu13==2.32.7 ; sys_platform == 'linux'
     # via torch
 nvidia-nvjitlink==13.5.79 ; sys_platform == 'linux'
     # via
@@ -191,9 +191,9 @@ nvidia-nvjitlink==13.5.79 ; sys_platform == 'linux'
     #   nvidia-cufft
     #   nvidia-cusolver
     #   nvidia-cusparse
-nvidia-nvshmem-cu13==3.8.0 ; sys_platform == 'linux'
+nvidia-nvshmem-cu13==3.9.1 ; sys_platform == 'linux'
     # via torch
-nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
+nvidia-nvtx==13.5.76 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
 packaging==26.4
     # via
@@ -213,11 +213,11 @@ pillow==13.0.0
     # via matplotlib
 pluggy==1.7.0
     # via pytest
-polars==1.44.2
+polars==2.2.0
     # via
     #   ai-detection-law (pyproject.toml)
     #   pybiber
-polars-runtime-32==1.44.2
+polars-runtime-32==2.2.0
     # via polars
 preshed==3.0.16
     # via
@@ -301,7 +301,7 @@ spacy-legacy==3.0.12
     # via spacy
 spacy-loggers==1.0.5
     # via spacy
-srsly==2.5.6
+srsly==3.0.1
     # via
     #   spacy
     #   thinc
@@ -312,7 +312,7 @@ thinc==10.0.0
     # via spacy
 threadpoolctl==3.8.0
     # via scikit-learn
-tokenizers==0.23.3
+tokenizers==1.0.0
     # via
     #   ai-detection-law (pyproject.toml)
     #   transformers
