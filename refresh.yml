@@ -1,0 +1,25 @@
+# Manual refreshes for ai-detection-law (lab rule 35). Read weekly by tools/refreshes.mjs in useful-ai-lab.
+
+- id: cost-estimate-yearly
+  what: "Update the cost estimate's inputs (docs/COSTS.md) with the new fiscal year's FJC case counts"
+  why_manual: "The estimate is a model built from published figures (FJC Integrated Database, NCSC, Clio) that a person re-reads each year"
+  schedule: { yearly: "03-01" }
+  lead_days: 21
+  who: agent
+  agent_prompt: "In ~/dev/ai-detection-law, read the FJC Integrated Database's latest full fiscal year (official bulk download) and recount federal pro se non-prisoner civil cases as docs/RESULTS.md describes, update the inputs and totals in docs/COSTS.md and any other source that published a newer edition, update the README's count of court decisions from the public database it cites, run pytest, and commit. Don't push. No real litigants' names, case numbers or filing excerpts in the repo."
+  done_when: { path: docs/COSTS.md }
+  est_time: 3h
+  est_cost: $0
+  confirm: "When the FJC IDB has the full prior fiscal year (assumed by March); the repo gives no date"
+
+- id: retrain-detector
+  what: Retrain and re-evaluate the detector on the newest public data (PhantomDocket)
+  why_manual: "Training downloads Llama and EditLens under the owner's own Hugging Face account and takes a person's review of the held-out results"
+  schedule: { yearly: "06-01" }
+  lead_days: 21
+  who: owner+agent
+  agent_prompt: "In ~/dev/ai-detection-law, with the owner's HF_TOKEN set by them, follow README 'Retrain it': get_phantomdocket.py and get_federal_prose.py, featurize, train with --holdout PD, and compare AUROC and false flags on human filings with docs/RESULTS.md. Only if false flags don't rise, write models/detector.json and update RESULTS.md and MODEL_CARD.md. Run pytest and commit. Don't push. Never commit filings, names or per-filing scores."
+  done_when: { path: models/detector.json }
+  est_time: "1 day of machine time, 2 h of a person's"
+  est_cost: "$0 on the owner's Mac; a paid GPU would need the owner's approval"
+  confirm: "Whether a yearly retrain is wanted; the repo describes retraining but no schedule"
