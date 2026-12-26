@@ -29,6 +29,7 @@ jobs:
             --custom-compile-command 'uv pip compile pyproject.toml --all-extras --universal --python-version 3.11 -o requirements.txt'
           git diff --exit-code requirements.txt
   test:
+    name: 'Unit tests (${{ matrix.python-version }})'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
