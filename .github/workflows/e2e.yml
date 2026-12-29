@@ -1,0 +1,38 @@
+name: e2e
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: 'End-to-end tests'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned dependencies
+        run: pip install -c requirements.txt -e ".[dev]"
+      - name: Download and verify spaCy en_core_web_sm
+        env:
+          SPACY_MODEL_SHA256: '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
+          SPACY_MODEL_WHEEL: 'en_core_web_sm-3.8.0-py3-none-any.whl'
+        run: |
+          curl -fsSL -o "$SPACY_MODEL_WHEEL" "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          echo "$SPACY_MODEL_SHA256  $SPACY_MODEL_WHEEL" | sha256sum -c -
+          pip install -c requirements.txt --no-deps "./$SPACY_MODEL_WHEEL"
+          rm -f "$SPACY_MODEL_WHEEL"
+      - name: Run end-to-end pipeline tests (real spaCy + CLI on synthetic filings)
+        run: pytest -q e2e

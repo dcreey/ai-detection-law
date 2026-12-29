@@ -23,8 +23,11 @@ class GrammarModel:
         self.lr = LogisticRegression(C=self.C, max_iter=5000, class_weight='balanced').fit(self.sc.transform(X), y, sample_weight=w)
         return self
 
+    def passage_scores(self, grammar):
+        return np.asarray(self.lr.decision_function(self.sc.transform(np.asarray(grammar))), dtype=float)
+
     def doc_features(self, grammar):
-        s = np.sort(self.lr.decision_function(self.sc.transform(np.asarray(grammar))))[::-1]
+        s = np.sort(self.passage_scores(grammar))[::-1]
         return [float(s[1] if len(s) > 1 else s[0]), float(s.mean())]
 
     def to_dict(self):
@@ -34,8 +37,8 @@ class GrammarModel:
     def from_dict(cls, d):
         m = cls()
         m.d = d
-        m.doc_features = lambda g: (lambda s: [float(s[1] if len(s) > 1 else s[0]), float(s.mean())])(
-            np.sort(((np.asarray(g) - d['mean']) / d['scale']) @ np.array(d['coef']) + d['b'])[::-1])
+        mean, scale, coef, b = np.asarray(d['mean']), np.asarray(d['scale']), np.asarray(d['coef']), float(d['b'])
+        m.passage_scores = lambda g: ((np.asarray(g) - mean) / scale) @ coef + b
         return m
 
 
@@ -76,6 +79,59 @@ class Detector:
 
     def score(self, d):
         return float(self._stack(np.array(doc_vector(self.gm, d)))[0])
+
+    def diagnose(self, d, cutoff='catch_80'):
+        """Return non-default per-half and localized-spike diagnostics without altering flag()."""
+        ps = self.gm.passage_scores(d['grammar'])
+        ps_desc = np.sort(ps)[::-1]
+        g_second = float(ps_desc[1] if len(ps_desc) > 1 else ps_desc[0])
+        g_max = float(ps_desc[0])
+        g_mean = float(ps.mean())
+        g_median = float(np.median(ps))
+        g_iqr = float(np.quantile(ps, 0.75) - np.quantile(ps, 0.25))
+        e_mean, e_second, e_max = (float(x) for x in d['editlens'])
+        v = [g_second, g_mean, e_mean, e_second, e_max]
+        s = float(self._stack(np.array(v))[0])
+        pct = float(np.mean(np.asarray(self.human_ref) < s))
+        passes_stack = bool(s > self.cutoffs[cutoff])
+        passes_grammar_half = bool(g_mean > self.half_cutoffs['grammar'])
+        passes_editlens_half = bool(e_mean > self.half_cutoffs['editlens'])
+        flagged = bool(passes_stack and passes_grammar_half and passes_editlens_half)
+        localized_peak_only = bool(
+            (not flagged)
+            and (g_second > self.half_cutoffs['grammar'])
+            and (e_second > self.half_cutoffs['editlens'])
+        )
+        out = {
+            'score': s,
+            'human_percentile': pct,
+            'flagged': flagged,
+            'passes_stack': passes_stack,
+            'passes_grammar_half': passes_grammar_half,
+            'passes_editlens_half': passes_editlens_half,
+            'n_passages': int(len(ps)),
+            'grammar_mean': g_mean,
+            'grammar_median': g_median,
+            'grammar_iqr': g_iqr,
+            'grammar_second': g_second,
+            'grammar_max': g_max,
+            'grammar_spike': float(g_second - g_median),
+            'grammar_max_spike': float(g_max - g_median),
+            'grammar_share_above_half': float(np.mean(ps > self.half_cutoffs['grammar'])),
+            'editlens_mean': e_mean,
+            'editlens_second': e_second,
+            'editlens_max': e_max,
+            'editlens_spike': float(e_second - e_mean),
+            'editlens_max_spike': float(e_max - e_mean),
+            'localized_peak_only': localized_peak_only,
+        }
+        if 'editlens_windows' in d and d['editlens_windows']:
+            from fad.editlens import logit
+            wl = logit(d['editlens_windows'])
+            out['n_windows'] = int(len(wl))
+            out['editlens_window_median'] = float(np.median(wl))
+            out['editlens_share_above_half'] = float(np.mean(wl > self.half_cutoffs['editlens']))
+        return out
 
     def save(self, path):
         json.dump({'grammar': self.gm.to_dict(), 'mu': self.mu.tolist(), 'sd': self.sd.tolist(), 'coef': self.st.coef_[0].tolist(),

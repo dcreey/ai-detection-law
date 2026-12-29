@@ -7,15 +7,17 @@ Implementation context for coding agents and contributors. For usage, see README
 ```
 fad/                     the package
   text.py                clean(), editlens_windows(), grammar_passages(), readability(), MIN_READABILITY
-  grammar.py             passage_features(): Biber's 67 features (pybiber + spaCy en_core_web_sm) + framing-word rate, as log1p
+  grammar.py             passage_features(), framing_rate(), transform_features(): Biber's 67 features (pybiber + spaCy en_core_web_sm) + framing-word rate, as log1p
   biber_features.json    feature names and ORDER; models depend on this order, so never reorder it
   editlens.py            EditLens class (Llama-3.2-3B + Pangram LoRA, NormedLinear head), summarise(), logit()
-  model.py               GrammarModel (passage logistic regression), Detector (stacker, cutoffs, flag(), save/load JSON)
-  calibrate.py           ScoreMix-style mixture estimate of a group's AI share, with bootstrap
-scripts/                 command-line entry points: get_*.py (data), featurize.py, train.py, score.py
-tests/                   pytest unit tests; synthetic data only; no spaCy/torch needed
+  model.py               GrammarModel (passage_scores(), doc_features()), Detector (stacker, cutoffs, flag(), diagnose(), save/load JSON)
+  calibrate.py           ScoreMix-style mixture estimate (with matched-reference resampling), clopper_pearson(), rate_diff_ci()
+  eval_utils.py          8-word shingle dedup/train-overlap checks, multi-court false-flag & before/after calibration, partial-AI mixture evaluation
+scripts/                 command-line entry points: get_*.py (data), featurize.py, train.py, score.py, calibrate_court.py
+tests/                   pytest unit tests (fast, CPU-only, synthetic data only; no spaCy/torch needed)
+e2e/                     end-to-end pytest suite (real spaCy en_core_web_sm + CLI on synthetic filings; runs on demand in .github/workflows/e2e.yml)
 models/detector.json     released weights + calibration references (plain JSON)
-docs/                    MODEL_CARD.md, RESULTS.md
+docs/                    MODEL_CARD.md, RESULTS.md, CALIBRATION.md, COSTS.md
 ```
 
 ## Pipeline
@@ -53,11 +55,14 @@ docs/                    MODEL_CARD.md, RESULTS.md
 
 ```bash
 pip install -c requirements.txt -e ".[dev]" && pytest -q                       # unit tests (fast, CPU, no model downloads)
+pytest -q e2e                                                                  # end-to-end tests (requires en_core_web_sm; synthetic filings)
 pip install -c requirements.txt -e ".[editlens]" && python -m spacy download en_core_web_sm
 python scripts/featurize.py IN.jsonl OUT.jsonl --windows 20  # resumable; ~0.5 s per window on Apple MPS
 python scripts/train.py feats/*.jsonl --holdout PD
 python scripts/train.py feats/*.jsonl --out models/detector.json
-python scripts/score.py models/detector.json DIR_OR_JSONL --csv out.csv [--cutoff catch_80]
+python scripts/score.py models/detector.json DIR_OR_JSONL --csv out.csv [--cutoff catch_80] [--diagnostics] [--reference pre.jsonl]
+python scripts/calibrate_court.py models/detector.json feats/pre.jsonl [--post feats/post.jsonl] [--raw-texts data/pre.jsonl] [--train-texts data/train.jsonl]
+python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --out data/cacd_pre_chatgpt.jsonl
 ```
 
 ## Results not to regress (see docs/RESULTS.md; 20 EditLens windows)
