@@ -9,7 +9,7 @@ description = "Free, local detector for AI-drafted text in U.S. court filings (E
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
-dependencies = ["numpy", "scipy", "scikit-learn", "pyarrow", "polars<2", "pybiber>=0.3", "spacy>=3.7"]
+dependencies = ["numpy", "scipy", "scikit-learn", "pyarrow", "polars<3", "pybiber>=0.3", "spacy>=3.7"]
 
 [project.optional-dependencies]
 editlens = ["torch>=2.2", "transformers>=4.45", "peft>=0.11", "safetensors", "huggingface_hub", "tokenizers"]
