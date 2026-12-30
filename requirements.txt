@@ -47,7 +47,7 @@ contourpy==1.4.0 ; python_full_version >= '3.12'
     # via matplotlib
 cuda-bindings==13.5.1 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via torch
-cuda-pathfinder==1.10.1 ; python_full_version < '3.15' and sys_platform == 'linux'
+cuda-pathfinder==1.10.2 ; python_full_version < '3.15' and sys_platform == 'linux'
     # via cuda-bindings
 cuda-toolkit==13.2.2 ; sys_platform == 'linux'
     # via torch
@@ -72,9 +72,9 @@ h11==0.16.0 ; sys_platform != 'emscripten'
     # via httpcore2
 hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
     # via huggingface-hub
-httpcore2==2.18.1 ; sys_platform != 'emscripten'
+httpcore2==2.18.2 ; sys_platform != 'emscripten'
     # via httpx2
-httpx2==2.18.1
+httpx2==2.18.2
     # via
     #   huggingface-hub
     #   weasel
@@ -256,7 +256,7 @@ pyyaml==6.0.5
     #   kernels
     #   peft
     #   transformers
-regex==2026.12.19
+regex==2026.12.25
     # via transformers
 requests==2.34.2
     # via
@@ -339,7 +339,7 @@ truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
     #   httpx2
-typer==0.29.5
+typer==0.30.1
     # via
     #   spacy
     #   transformers

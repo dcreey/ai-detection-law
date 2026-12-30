@@ -9,6 +9,10 @@ description = "Free, local detector for AI-drafted text in U.S. court filings (E
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
+# polars stays below 2: pybiber 0.3.1 (its latest) measures the grammar features with functions polars 2 removed, so scoring crashes.
+# Raise it only when a pybiber release supports polars 2 and `pytest -q smoke` still gives the same numbers.
+# Other pins held back by the packages that use them (uv pip compile works this out): srsly<3 (spacy), tokenizers<0.24 (transformers),
+# mpmath<1.4 (sympy), and cuda-toolkit and nvidia-* (each torch release names exact versions).
 dependencies = ["numpy", "scipy", "scikit-learn", "pyarrow", "polars<2", "pybiber>=0.3", "spacy>=3.7"]
 
 [project.optional-dependencies]
