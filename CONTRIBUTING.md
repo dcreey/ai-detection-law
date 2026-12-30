@@ -14,4 +14,4 @@ Most wanted:
 ```bash
 pip install -c requirements.txt -e ".[dev]" && pytest -q
 ```
-The unit tests need only numpy, scipy and scikit-learn. Feature extraction and EditLens are not run in CI.
+The unit tests need only numpy, scipy and scikit-learn. The smoke tests (`pytest -q smoke`) run the real commands, feature extraction included, on every pull request. They run the EditLens code with a tiny stand-in model; the real EditLens weights are never run in CI.
