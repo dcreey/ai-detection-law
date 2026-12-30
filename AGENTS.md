@@ -16,6 +16,8 @@ fad/                     the package
 scripts/                 command-line entry points: get_*.py (data), featurize.py, train.py, score.py, calibrate_court.py
 tests/                   pytest unit tests (fast, CPU-only, synthetic data only; no spaCy/torch needed)
 e2e/                     end-to-end pytest suite (real spaCy en_core_web_sm + CLI on synthetic filings; runs on demand in .github/workflows/e2e.yml)
+smoke/                   smoke tests: the README's commands on invented filings, on every push and pull request (`Smoke tests` in tests.yml). EditLens's
+                         code runs for real from a tiny stand-in model; expected.json pins the features and scores, so a package update can't shift them unseen
 models/detector.json     released weights + calibration references (plain JSON)
 docs/                    MODEL_CARD.md, RESULTS.md, CALIBRATION.md, COSTS.md
 ```
@@ -56,6 +58,7 @@ docs/                    MODEL_CARD.md, RESULTS.md, CALIBRATION.md, COSTS.md
 ```bash
 pip install -c requirements.txt -e ".[dev]" && pytest -q                       # unit tests (fast, CPU, no model downloads)
 pytest -q e2e                                                                  # end-to-end tests (requires en_core_web_sm; synthetic filings)
+pytest -q smoke                                                                # smoke tests (requires .[dev,editlens] and en_core_web_sm; no EditLens download)
 pip install -c requirements.txt -e ".[editlens]" && python -m spacy download en_core_web_sm
 python scripts/featurize.py IN.jsonl OUT.jsonl --windows 20  # resumable; ~0.5 s per window on Apple MPS
 python scripts/train.py feats/*.jsonl --holdout PD

@@ -45,3 +45,27 @@ jobs:
       # Exact versions from requirements.txt (the pins); only what the unit tests need
       - run: pip install -c requirements.txt numpy scipy scikit-learn pytest
       - run: pytest -q
+  # The real commands, start to finish, on short invented filings (lab rule 26). EditLens runs from a tiny stand-in model.
+  smoke:
+    name: 'Smoke tests'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1 (fetches SHA-256 repositories since v6.0.3)
+        with:
+          persist-credentials: false
+      - uses: 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' # v7.1.0
+        with:
+          python-version: '3.13'
+      # The pinned torch, in its CPU build: the ordinary Linux build brings gigabytes of NVIDIA packages
+      - run: pip install -c requirements.txt --no-deps --index-url https://download.pytorch.org/whl/cpu torch
+      - run: pip install -c requirements.txt -e ".[dev,editlens]"
+      - name: Download and verify spaCy en_core_web_sm
+        env:
+          SPACY_MODEL_SHA256: '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85'
+          SPACY_MODEL_WHEEL: 'en_core_web_sm-3.8.0-py3-none-any.whl'
+        run: |
+          curl -fsSL -o "$SPACY_MODEL_WHEEL" "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/$SPACY_MODEL_WHEEL"
+          echo "$SPACY_MODEL_SHA256  $SPACY_MODEL_WHEEL" | sha256sum -c -
+          pip install --no-deps "./$SPACY_MODEL_WHEEL"
+      - run: pytest -q smoke --durations=0
