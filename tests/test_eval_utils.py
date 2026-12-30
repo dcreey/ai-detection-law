@@ -288,3 +288,58 @@ def test_courtlistener_helper_offline_robots_rate_limit_and_filtering():
     data = cl_mod.fetch_json(url, sleep_fn=retry_sleeps.append, urlopen_fn=flaky_urlopen)
     assert data == {'results': [], 'next': None}
     assert retry_sleeps == [2.0]
+
+
+def test_courtlistener_without_a_token_explains_how_to_get_one(tmp_path, monkeypatch, capsys):
+    """No token: stop before any request, say how to get one free, and leave no file behind."""
+    def no_network(*a, **k):
+        raise AssertionError('made a request without a token')
+
+    monkeypatch.setattr(cl_mod.urllib.request, 'urlopen', no_network)
+    out = tmp_path / 'new' / 'cacd.jsonl'
+    for value in (None, '  '):
+        if value is None:
+            monkeypatch.delenv('COURTLISTENER_TOKEN', raising=False)
+        else:
+            monkeypatch.setenv('COURTLISTENER_TOKEN', value)
+        with pytest.raises(SystemExit) as stop:
+            cl_mod.main(['--court', 'cacd', '--out', str(out)])
+        assert 'free account' in str(stop.value)
+        assert 'https://www.courtlistener.com/profile/api-token/' in str(stop.value)
+    assert not out.parent.exists()
+
+    with pytest.raises(SystemExit):
+        cl_mod.main(['--help'])
+    shown = capsys.readouterr().out
+    assert 'Needs a free login token' in ' '.join(shown.split()) and 'profile/api-token/' in shown
+
+
+@pytest.mark.parametrize('code', [401, 403])
+def test_courtlistener_refusal_midway_saves_nothing(tmp_path, monkeypatch, code):
+    """A refusal on page 2 gives a plain message (never the token) and keeps an earlier download as it was."""
+    def refuse(req, timeout=30.0):
+        raise urllib.error.HTTPError(req.full_url, code, 'Refused', {}, io.BytesIO())
+
+    # Without a token, either refusal is explained the same way
+    with pytest.raises(cl_mod.TokenError, match='needs a free login token'):
+        cl_mod.fetch_json(cl_mod.BASE_URL, urlopen_fn=refuse)
+
+    real_fetch, calls = cl_mod.fetch_json, []
+
+    def fetch(url, token=None):
+        calls.append(url)
+        if len(calls) == 1:
+            return {'results': [], 'next': cl_mod.BASE_URL + '?cursor=2'}
+        return real_fetch(url, token=token, urlopen_fn=refuse)
+
+    real_collect = cl_mod.collect_court_filings
+    monkeypatch.setattr(cl_mod, 'collect_court_filings', lambda **k: real_collect(
+        **k, check_robots=False, fetch_fn=fetch, sleep_fn=lambda s: None))
+    monkeypatch.setenv('COURTLISTENER_TOKEN', 'made-up-value')
+    out = tmp_path / 'cacd.jsonl'
+    out.write_text('earlier download\n')
+    with pytest.raises(SystemExit) as stop:
+        cl_mod.main(['--court', 'cacd', '--out', str(out)])
+    assert len(calls) == 2
+    assert 'Nothing was saved' in str(stop.value) and 'made-up-value' not in str(stop.value)
+    assert out.read_text() == 'earlier download\n'

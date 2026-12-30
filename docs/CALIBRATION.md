@@ -6,12 +6,19 @@ Technical workflow for auditing `models/detector.json` on a new court's filings 
 
 ## 1. Pulling public pre-ChatGPT court filings
 
-Use public datasets, official bulk downloads, or CourtListener's free public API (Free Law Project):
+Use public datasets, official bulk downloads, or CourtListener's API (Free Law Project).
+
+**CourtListener needs a free login token.** Its search refuses requests without one (HTTP 401, checked December 30, 2026). To get one:
+1. Make a free account at [courtlistener.com](https://www.courtlistener.com/) and sign in.
+2. Copy your token from [your API token page](https://www.courtlistener.com/profile/api-token/). Keep it private, like a password.
+3. Set it in your terminal, as below. Without it, the script stops with these steps and saves nothing.
+
+Free accounts may make 5 requests a minute, 50 an hour and 125 a day ([source](https://free.law/membership/), checked December 30, 2026), so the example waits 12 seconds between pages.
 
 ```bash
 # Small-to-medium pre-ChatGPT sample via CourtListener v4 API (respects robots.txt & rate limits)
-export COURTLISTENER_TOKEN=...   # optional free token if required for v4 search
-python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --max-records 200 \
+export COURTLISTENER_TOKEN=your_token   # required
+python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --max-records 200 --delay 12 \
     --out data/cacd_pre_chatgpt.jsonl
 ```
 

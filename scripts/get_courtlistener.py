@@ -1,4 +1,4 @@
-"""Pull public pre-ChatGPT court filings metadata/text from CourtListener's free public API (Free Law Project).
+"""Pull public pre-ChatGPT court filings metadata/text from CourtListener's API (Free Law Project). Needs a free login token.
 
 Respects robots.txt, rate limits (configurable delay + Retry-After backoff), and never scrapes restricted sites
 or bypasses logins/CAPTCHAs. Writes ONLY to local gitignored data/ files — never commit real litigants' filings.
@@ -6,7 +6,11 @@ or bypasses logins/CAPTCHAs. Writes ONLY to local gitignored data/ files — nev
 For large corpora (thousands of filings), prefer Free Law Project's free bulk S3 dumps instead of paging the API:
   https://storage.courtlistener.com/bulk-data/
 
-Optional free API token: set COURTLISTENER_TOKEN in your environment if required for higher v4 API rate limits.
+Token (required): CourtListener's search refuses requests without one (HTTP 401, checked 2026-12-30). To get one free:
+  1. Make a free account at https://www.courtlistener.com/ and sign in.
+  2. Copy your token from https://www.courtlistener.com/profile/api-token/
+  3. In your terminal: export COURTLISTENER_TOKEN=your_token
+Free accounts may make 5 requests a minute, 50 an hour and 125 a day (https://free.law/membership/, checked 2026-12-30).
 
 Example:
   python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --max-records 100 \
@@ -28,7 +32,16 @@ from fad.text import MIN_READABILITY, clean, readability
 
 BASE_URL = 'https://www.courtlistener.com/api/rest/v4/search/'
 ROBOTS_URL = 'https://www.courtlistener.com/robots.txt'
+TOKEN_HELP = """How to get a free token:
+  1. Make a free account at https://www.courtlistener.com/ and sign in.
+  2. Copy your token from https://www.courtlistener.com/profile/api-token/
+  3. In this terminal, run: export COURTLISTENER_TOKEN=your_token
+Then run this command again. Keep the token private, like a password."""
 USER_AGENT = 'ai-detection-law-research/0.1 (+https://github.com/dcreey/ai-detection-law)'
+
+
+class TokenError(RuntimeError):
+    """CourtListener needs a login token, or refused the one it was given."""
 
 
 def check_robots_allowed(url: str, user_agent: str = USER_AGENT, *, robots_text: str | None = None, timeout: float = 15.0) -> bool:
@@ -95,6 +108,13 @@ def fetch_json(
                 return json.loads(resp.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             last_err = e
+            if e.code == 401 or (e.code == 403 and not token):
+                why = ('CourtListener did not accept your token. It may be mistyped or replaced by a newer one.' if token
+                       else 'CourtListener needs a free login token, and none was sent.')
+                raise TokenError(f'{why}\n\n{TOKEN_HELP}') from None
+            if e.code == 403:
+                raise TokenError('CourtListener refused this request (HTTP 403), even with your token. Your account may not '
+                                 'have access to this data. See https://www.courtlistener.com/help/api/rest/') from None
             if e.code in (429, 503) and attempt < max_retries:
                 retry_after = e.headers.get('Retry-After') if e.headers else None
                 wait = float(retry_after) if (retry_after and retry_after.isdigit()) else min(60.0, 2.0 ** (attempt + 1))
@@ -210,7 +230,9 @@ def collect_court_filings(
 
 
 def main(argv=None) -> dict:
-    ap = argparse.ArgumentParser(description='Pull public pre-ChatGPT filings from CourtListener API (writes to gitignored data/).')
+    ap = argparse.ArgumentParser(
+        description='Pull public pre-ChatGPT filings from CourtListener API (writes to gitignored data/). Needs a free login token.',
+        epilog=TOKEN_HELP, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--court', required=True, help='CourtListener court id (e.g. cacd, nysd, scotus, ca9)')
     ap.add_argument('--before', default='2022-11-01', help='Strict pre-ChatGPT filing date upper bound (YYYY-MM-DD)')
     ap.add_argument('--after', help='Optional lower bound filing date (YYYY-MM-DD)')
@@ -224,19 +246,25 @@ def main(argv=None) -> dict:
     a = ap.parse_args(argv)
 
     out_path = a.out or os.path.join('data', f'{a.court}_pre_chatgpt.jsonl')
-    token = os.environ.get('COURTLISTENER_TOKEN')
-    kept, meta = collect_court_filings(
-        court=a.court,
-        before=a.before,
-        after=a.after,
-        query=a.query,
-        search_type=a.search_type,
-        max_records=a.max_records,
-        max_pages=a.max_pages,
-        min_words=a.min_words,
-        delay=max(a.delay, 0.5),
-        token=token,
-    )
+    token = os.environ.get('COURTLISTENER_TOKEN', '').strip()
+    if not token:
+        raise SystemExit('Nothing was downloaded: CourtListener needs a free login token, and COURTLISTENER_TOKEN is not set.'
+                         f'\n\n{TOKEN_HELP}')
+    try:
+        kept, meta = collect_court_filings(
+            court=a.court,
+            before=a.before,
+            after=a.after,
+            query=a.query,
+            search_type=a.search_type,
+            max_records=a.max_records,
+            max_pages=a.max_pages,
+            min_words=a.min_words,
+            delay=max(a.delay, 0.5),
+            token=token,
+        )
+    except TokenError as e:
+        raise SystemExit(f'Nothing was saved. {e}') from None
     os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
     with open(out_path, 'w') as f:
         for rec in kept:

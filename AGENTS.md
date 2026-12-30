@@ -65,7 +65,7 @@ python scripts/train.py feats/*.jsonl --holdout PD
 python scripts/train.py feats/*.jsonl --out models/detector.json
 python scripts/score.py models/detector.json DIR_OR_JSONL --csv out.csv [--cutoff catch_80] [--diagnostics] [--reference pre.jsonl]
 python scripts/calibrate_court.py models/detector.json feats/pre.jsonl [--post feats/post.jsonl] [--raw-texts data/pre.jsonl] [--train-texts data/train.jsonl]
-python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --out data/cacd_pre_chatgpt.jsonl
+python scripts/get_courtlistener.py --court cacd --before 2022-11-01 --delay 12 --out data/cacd_pre_chatgpt.jsonl  # needs COURTLISTENER_TOKEN (free account)
 ```
 
 ## Results not to regress (see docs/RESULTS.md; 20 EditLens windows)
