@@ -1,5 +1,7 @@
 # Results
 
+**Accuracy figures first published December 14, 2026** (95% ranges for the separation scores added December 15). The exact day of each test wasn't recorded, and the tests haven't been run again since. Source: this project's own tests, on the data named in each section. Stanford's numbers are Stanford's own; we have no date on which they were last checked.
+
 EditLens reads up to 20 windows per filing. AUROC is the chance that a random AI filing outscores a random human one (1.0 = perfect, 0.5 = chance). **Held out** means the source was excluded from training. All results use the release rule: the readability filter, pro se human filings included in training, and both signals required to agree.
 
 ## Data (readable filings)

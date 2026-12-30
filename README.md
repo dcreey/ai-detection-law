@@ -65,6 +65,8 @@ These are estimates with wide ranges, not measurements. The high column is an up
 
 ## Results
 
+**Accuracy figures first published December 14, 2026** (95% ranges for the separation scores added December 15). The exact day of each test wasn't recorded, and the tests haven't been run again since. Source: this project's own tests on the filings listed below ([full results](docs/RESULTS.md)). Stanford's numbers are Stanford's own; we have no date on which they were last checked.
+
 **Test data**
 
 | Source | Contents (readable filings used) |
@@ -126,6 +128,8 @@ Petitions to the U.S. Supreme Court from people who can't afford the filing fee 
 These are estimates for the group, not findings about any one petition.
 
 ## Partial AI use
+
+**Partial-AI figures first published December 14, 2026,** and not run again since. Source: this project's own tests, described below.
 
 Many filers paste in a paragraph or two rather than have AI write everything.
 

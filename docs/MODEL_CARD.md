@@ -1,5 +1,7 @@
 # Model card
 
+**Accuracy figures first published December 14, 2026** (95% ranges for the separation scores added December 15). The exact day of each test wasn't recorded, and the tests haven't been run again since. Source: this project's own tests ([full results](RESULTS.md)).
+
 ## Use it for
 - **Measuring** how common AI drafting is across groups of filings, by court, period or filer type.
 - **Research** on AI in litigation.
