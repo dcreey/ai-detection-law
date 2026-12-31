@@ -1,8 +1,4 @@
-"""Pangram's open EditLens model (Llama-3.2-3B LoRA, 4 edit-level buckets), scored over 250-word windows.
-
-Needs a Hugging Face token with access to `pangram/editlens_Llama-3.2-3B` and the gated `meta-llama/Llama-3.2-3B`
-(set HF_TOKEN). Runs on Apple-silicon GPU (MPS), CUDA, or CPU (slow).
-"""
+"""Pangram EditLens (Llama-3.2-3B LoRA) scored over 250-word windows (requires HF_TOKEN)."""
 import re
 import numpy as np
 
@@ -43,7 +39,6 @@ class EditLens:
         self.batch = batch
 
     def score_windows(self, windows):
-        """P(any AI editing) = 1 - P(bucket 0) for each window (lowercased, whitespace-normalised as in EditLens)."""
         out = []
         with self.torch.no_grad():
             for i in range(0, len(windows), self.batch):
@@ -60,7 +55,8 @@ def logit(p):
 
 
 def summarise(p_windows):
-    """Document features: logit of mean, second-highest and highest window score."""
     p = np.asarray(p_windows, float)
+    if p.size == 0:
+        raise ValueError('p_windows must be non-empty')
     s = np.sort(p)[::-1]
-    return [float(logit(p.mean())), float(logit(s[min(1, len(s) - 1)])), float(logit(s[0]))]
+    return [float(logit(v)) for v in (p.mean(), s[min(1, len(s) - 1)], s[0])]
